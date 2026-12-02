@@ -144,6 +144,27 @@ public class ExpenseDao {
         }
         return report;
     }
+    public BigDecimal getTotalByCategoryAndMonth(int categoryId, int year, int month) throws SQLException {
+        String sql = "SELECT COALESCE(SUM(amount), 0) AS total " +
+                "FROM expenses " +
+                "WHERE category_id = ? " +
+                "  AND EXTRACT(YEAR FROM expense_date) = ? " +
+                "  AND EXTRACT(MONTH FROM expense_date) = ?";
+
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, categoryId);
+            stmt.setInt(2, year);
+            stmt.setInt(3, month);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getBigDecimal("total");
+                }
+            }
+        }
+        return BigDecimal.ZERO;
+    }
 
 
 }

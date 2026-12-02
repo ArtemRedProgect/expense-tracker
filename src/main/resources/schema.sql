@@ -1,16 +1,17 @@
 CREATE TABLE IF NOT EXISTS categories (
-                                          id SERIAL PRIMARY KEY,
-                                          name VARCHAR(100) NOT NULL
-    );
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    monthly_budget NUMERIC(10,2)
+);
 
 CREATE TABLE IF NOT EXISTS users (
-                                     id SERIAL PRIMARY KEY,
-                                     username VARCHAR(50) NOT NULL UNIQUE
-    );
+    id SERIAL PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE
+);
 
 CREATE TABLE IF NOT EXISTS expenses (
-                                        id SERIAL PRIMARY KEY,
-                                        amount NUMERIC(10,2) NOT NULL,
+    id SERIAL PRIMARY KEY,
+    amount NUMERIC(10,2) NOT NULL,
     expense_date DATE NOT NULL,
     description VARCHAR(255),
     category_id INTEGER NOT NULL,
